@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library of All Information</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%2322577a%22%2F%3E%3Cpath%20d%3D%22M5%208q6-3%2011%201q5-4%2011-1v17q-6-2-11%201q-5-3-11-1z%22%20fill%3D%22%23fbf5e6%22%2F%3E%3Cpath%20d%3D%22M16%209v17%22%20stroke%3D%22%236d3b3b%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#63636b;--line:#dcdad4;--acc:#22577a;--mark:#ffe38a}
+@media(prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e22;--ink:#ececee;--mute:#a0a0a8;--line:#34343a;--acc:#7cc0e8;--mark:#6b5600}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main{max-width:820px;margin:auto;padding:12px}
+h1{font-size:1.25rem;margin:4px 0 10px}h2{font-size:1.15rem;margin:8px 0}h3{font-size:1rem;margin:0 0 4px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer;min-height:42px}button:disabled{opacity:.4;cursor:default}
+button.on,button.primary{border-color:var(--acc);color:var(--acc);font-weight:600}
+textarea{width:100%;min-height:84px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.item{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}
+.item:hover{border-color:var(--acc)}
+.mute{color:var(--mute);font-size:.88rem}
+code,.addr{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px;font-size:.85rem}
+.crumbs button{min-height:0;padding:2px 6px;border:0;background:none;color:var(--acc)}
+.page p{font-family:Georgia,serif;font-size:1.05rem}
+.w{cursor:pointer}.w:hover{text-decoration:underline}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+progress{width:100%;height:10px}
+.err{color:#c0392b;font-weight:600}.pass{color:#1e8e4e;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.grid label{font-size:.82rem;color:var(--mute)}.grid input{width:100%}
+
+.scene{margin:10px 0}
+.scene button{min-height:0}
+.city{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;border-bottom:8px solid #777;padding-top:8px}
+.bld{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #3b3f4a;border-bottom:0;border-radius:6px 6px 0 0;background:#8d6e63;color:#fff;padding:8px 4px;font-size:.8rem;font-weight:600}
+.win{width:80%;display:block;background:repeating-linear-gradient(90deg,#ffe082 0 10px,transparent 10px 18px);-webkit-mask:repeating-linear-gradient(#000 0 12px,transparent 12px 20px);mask:repeating-linear-gradient(#000 0 12px,transparent 12px 20px)}
+.door{width:18px;height:26px;background:#3e2723;border-radius:9px 9px 0 0;margin-bottom:-8px}
+.roof{height:44px;background:#5d4037;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tower{display:flex;flex-direction:column-reverse;border:4px solid #5d4037;border-top:0;border-bottom-width:10px}
+.scene .floor{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-top:4px solid #5d4037;border-radius:0;padding:20px 12px;text-align:left;background:#d7ccc8;color:#2b211e}
+.hall{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;background:#d7ccc8;padding:20px 14px 0;border-bottom:14px solid #8d6e63}
+.scene .room{min-height:150px;border:5px solid #5d4037;border-bottom:0;border-radius:60px 60px 0 0;background:#a1887f;color:#fff;font-weight:600}
+.scene .case{min-height:170px;border:7px solid #5d4037;border-radius:4px;color:#fff;font-weight:600;padding:8px;background:repeating-linear-gradient(#4e342e 0 34px,#8d6e63 34px 42px)}
+.case span,.scene .plank span{background:#000a;border-radius:4px;padding:2px 6px}
+.wood{border:8px solid #5d4037;border-radius:4px;background:#3e2723}
+.scene .plank{display:block;width:100%;border:0;border-bottom:9px solid #8d6e63;border-radius:0;height:76px;color:#fff;text-align:left;background:repeating-linear-gradient(90deg,#7b3f3f 0 11px,#2e5e4e 11px 20px,#35507a 20px 33px,#8a6d2f 33px 40px,#3e2723 40px 43px)}
+.cubbies{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:#8d6e63}
+.cubbies .plank{height:110px;border:0}
+.spines{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:0 4px;background:repeating-linear-gradient(#3e2723 0 112px,#8d6e63 112px 120px)}
+.scene .spine{width:26px;height:108px;margin-bottom:12px;padding:4px 0;border:0;border-radius:3px 3px 0 0;color:#fff;font-size:11px;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden}
+.cover{background:#6d3b3b;color:#f5e6c8;border-left:14px solid #4a2525;border-radius:4px 12px 12px 4px;padding:18px 14px}
+.scene.cover button{display:block;width:100%;margin-top:8px;text-align:left;background:#f5e6c8;color:#3b2a1a}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:#6d3b3b;padding:6px;border-radius:8px}
+.leaf{background:#fbf5e6;color:#2a241c;padding:10px 8px;min-width:0;font:clamp(11.5px,2.9vw,16px)/1.5 Georgia,serif;overflow-wrap:break-word}
+.leaf:first-child{box-shadow:inset -14px 0 16px -14px #0008;border-radius:4px 0 0 4px}
+.leaf:last-child{box-shadow:inset 14px 0 16px -14px #0008;border-radius:0 4px 4px 0}
+.leaf p{margin:0 0 .7em}
+.leaf .num{display:block;width:100%;border:0;border-top:1px solid #0003;border-radius:0;background:none;color:#6b5a40;font:inherit;padding:8px 0 0}
+.leaf.here .num{font-weight:700}
+.letters{white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,monospace;font-size:.85em}
+.leaf mark{background:#ffe38a}
+[hidden]{display:none!important}
+
+input.id{min-width:0;flex:1}
+.letters{white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,monospace;font-size:.85em}
+.addr.box{max-height:110px;overflow:auto}
+.view{height:62vh;min-height:360px;overflow:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:10px;background:#d7ccc8;color:#2b211e;position:relative}
+.view .grid2,.view .grid8{display:grid;gap:8px;padding:8px}
+.view .grid2{grid-template-columns:1fr 1fr}.view .grid8{grid-template-columns:repeat(8,1fr);gap:8px 3px;background:#3e2723}
+.view .grid1{display:block}
+.view button{min-height:0;min-width:0;color:inherit;font-size:.78rem;overflow:hidden}
+.cd{font-family:ui-monospace,monospace;font-size:11px;white-space:nowrap}
+.tag{display:inline-block;background:#000b;color:#fff;border-radius:4px;padding:2px 5px}
+.view .sel{outline:4px solid #ffc107;outline-offset:-4px}
+.view .floor{display:block;width:100%;border:0;border-bottom:10px solid #5d4037;border-radius:0;background:#efe5da;padding:8px 8px 0;text-align:left}
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.shelves i{height:74px;border:4px solid #5d4037;border-bottom:0;background:linear-gradient(transparent 31px,#8d6e63 31px 36px,transparent 36px),repeating-linear-gradient(90deg,#7b3f3f 0 6px,#2e5e4e 6px 11px,#35507a 11px 18px,#8a6d2f 18px 22px,#3e2723 22px 24px)}
+.view .room{height:150px;border:5px solid #5d4037;border-radius:60px 60px 0 0;background:#a1887f}
+.view .case{height:170px;border:7px solid #5d4037;border-radius:4px;background:repeating-linear-gradient(#4e342e 0 34px,#8d6e63 34px 42px)}
+.view .plank{display:block;width:100%;height:92px;border:0;border-bottom:12px solid #8d6e63;border-radius:0;background:repeating-linear-gradient(90deg,#7b3f3f 0 11px,#2e5e4e 11px 20px,#35507a 20px 33px,#8a6d2f 33px 40px,#3e2723 40px 43px)}
+.view .cubby{height:120px;border:8px solid #8d6e63;background:repeating-linear-gradient(90deg,#7b3f3f 0 11px,#2e5e4e 11px 20px,#35507a 20px 33px,#8a6d2f 33px 40px,#3e2723 40px 43px)}
+.view .spine{height:128px;padding:4px 0;border:0;border-bottom:7px solid #8d6e63;border-radius:3px 3px 0 0;color:#fff;writing-mode:vertical-rl}
+.view .entry{display:block;width:calc(100% - 24px);margin:8px 12px;padding:14px;text-align:left;background:#fbf5e6;border-left:12px solid #6d3b3b}
+.view .sheet{height:170px;padding:8px;background:#fbf5e6;text-align:left;vertical-align:top;display:flex;flex-direction:column;gap:4px}
+.sheet small{font:9px/1.3 ui-monospace,monospace;word-break:break-all;overflow:hidden}
+.map{touch-action:none;cursor:grab;overflow:hidden;background:#9e9e9e;user-select:none}
+.map .plane{position:absolute;left:0;top:0}
+.map .lot{position:absolute;width:128px;height:128px;padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.lot .tag{position:absolute;left:47px;top:47px;transform:translate(-50%,-50%);white-space:nowrap}
+.traffic{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.traffic i,.traffic b{position:absolute;left:0;top:0}
+.traffic i{width:26px;height:14px;background-size:100% 100%;border-radius:6px;box-shadow:2px 2px 2px #0004;will-change:transform;transition:transform .11s linear}
+.traffic b{width:8px;height:8px;border-radius:50%;border:1.5px solid #111}
+.traffic .green{background:#3ddc65}.traffic .yellow{background:#ffd22e}.traffic .red{background:#ff453a}
+.traffic i::before,.traffic i::after{content:'';position:absolute;width:3px;height:3px;border-radius:2px;display:none}
+.traffic i.brake::before{display:block;left:0;top:2px;background:#ff2d20;box-shadow:0 6px #ff2d20}
+.traffic i.left::after,.traffic i.right::after{display:block;right:2px;background:#ffa200;width:4px;height:4px}
+.traffic i.left::after{top:-1px}.traffic i.right::after{bottom:-1px}
+.view.bookcase{background:#3e2723}
+.map .book{position:absolute;width:40px;height:156px;padding:0 1px;border:0;border-bottom:12px solid #8d6e63;border-radius:0;background:none;display:flex;align-items:flex-end}
+.book span{display:block;width:100%;padding:6px 0;color:#fff;writing-mode:vertical-rl;text-align:left;border-radius:3px 3px 0 0;overflow:hidden}
+.map .book.sel{outline:none}.book.sel span{outline:4px solid #ffc107;outline-offset:-4px}
+.rowlabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rowlabels .tag{position:absolute;left:4px}
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#2b211b;--mute:#705f52;--line:#dccfbd;--acc:#7a3f24}
+@media(prefers-color-scheme:dark){:root{--bg:#171210;--card:#231b17;--ink:#f1e8de;--mute:#b6a597;--line:#41322a;--acc:#e3a875;--mark:#6b5600}}
+h1{font-family:Georgia,serif;font-size:1.4rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+nav button{border:0;background:none;padding:6px 2px}
+nav button.on{background:var(--acc);color:var(--card)}
+h2{font-family:Georgia,serif}
+.view img{display:block;width:100%;height:100%;pointer-events:none}
+.plane{will-change:transform}
+.view.map{-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.map:active{cursor:grabbing}
+.view .sheet{content-visibility:auto;contain-intrinsic-size:auto 170px}
+.view .floor{position:relative;padding:0;border:0;background:#5b3a24;line-height:0}
+.view .floor img{height:auto}
+.sign{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#f3dca0;color:#33231a;border:2px solid #5b3a24;border-radius:4px;padding:2px 8px;line-height:1.5;box-shadow:0 2px 4px #0006}
+.map .area,.map .stand{position:absolute;padding:0;border:0;border-radius:0;background:none}
+.map .area{width:250px;height:270px}
+.map .area .sign{top:134px}
+.map .stand{width:170px;background:linear-gradient(#d9c7a3 0 82%,#8a5a36 82% 83%,#a9713f 83%)}
+.map .stand img{position:absolute;left:0;bottom:12%;width:170px;height:74%}
+.stand .lamp{position:absolute;left:50%;top:0;width:44px;height:34px;transform:translateX(-50%);background:radial-gradient(ellipse at bottom,#ffe28a 0 30%,#2f6150 32% 70%,transparent 72%)}
+.map .stand .sign{top:42px}
+.view .sel.area,.view .sel.stand{outline:5px solid #ffc107;outline-offset:-5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Library of All Information</h1>
+  <nav>
+    <button data-tab="browse">Browse</button>
+    <button data-tab="search">Search</button>
+    <button data-tab="direct">Location</button>
+    <button data-tab="tests">Tests</button>
+  </nav>
+</header>
+<main>
+  <section id="browse"></section>
+  <section id="search" hidden>
+    <div class="card">
+      <textarea id="q" placeholder="Type any word, sentence or passage"></textarea>
+      <div class="row"><button class="primary" id="go">Find its locations</button></div>
+      <div class="mute">Up to 800 characters: a–z, space, comma, period.</div>
+    </div>
+    <div id="results"></div>
+  </section>
+  <section id="direct" hidden>
+    <div class="card">
+      <p class="mute">Paste a location. Format: Library/building/floor/section/shelf/row/book/chapter/episode/page. Each part is a Base62 code; capital and small letters are different.</p>
+      <textarea id="addr" spellcheck="false" autocapitalize="off"></textarea>
+      <div class="row"><button class="primary" id="open">Open location</button></div>
+      <div class="err" id="addrErr" role="alert"></div>
+    </div>
+  </section>
+  <section id="tests" hidden>
+    <div class="card"><button class="primary" id="run">Run tests</button><div id="testOut"></div></div>
+  </section>
+</main>
+<script>
+'use strict';
+const ALPHABET = 'abcdefghijklmnopqrstuvwxyz ,.';
+const PAGE_CHARS = 800;
+const LEVELS = ['Building','Floor','Section','Shelf','Row','Book','Chapter','Episode','Page'];
+const ID_LEN = 74;
+const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const SPAN = 62n ** BigInt(ID_LEN);
+const M = 29n ** BigInt(PAGE_CHARS);
+const to62 = (n, len) => { let out = ''; for (let i = 0; i < len; i++) { out = B62[Number(n % 62n)] + out; n /= 62n; } return out; };
+const from62 = str => { let n = 0n; for (const ch of str) n = n * 62n + BigInt(B62.indexOf(ch)); return n; };
+
+function prng(str) {
+  let a = 0x9e3779b9, b = 0x243f6a88, c = 0xb7e15162, d = 1;
+  for (let i = 0; i < str.length; i++) { a = Math.imul(a ^ str.charCodeAt(i), 2654435761); b = (b + a) ^ (a >>> 13); }
+  const next = () => {
+    const t = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0; a = b ^ (b >>> 9); b = (c + (c << 3)) | 0;
+    c = (c << 21) | (c >>> 11); c = (c + t) | 0;
+    return t >>> 0;
+  };
+  for (let i = 0; i < 15; i++) next();
+  return limit => next() % limit;
+}
+const parseBig = (str, base) => { let n = 0n; const B = BigInt(base); for (const ch of str) n = n * B + BigInt(parseInt(ch, base)); return n; };
+const randomDigits = (rand, len, base) => Array.from({ length: len }, () => rand(base).toString(base)).join('');
+function inverse(a, m) {
+  let [r0, r1, t0, t1] = [m, a % m, 0n, 1n];
+  while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [t0, t1] = [t1, t0 - q * t1]; }
+  return (t0 + m) % m;
+}
+const ROUNDS = [0, 1, 2].map(i => {
+  const rand = prng('babel-round-' + i);
+  let a = parseBig(randomDigits(rand, PAGE_CHARS, 29), 29);
+  while (a % 29n === 0n) a++;
+  return { a, c: parseBig(randomDigits(rand, PAGE_CHARS, 29), 29), inv: inverse(a, M) };
+});
+const digits = n => n.toString(29).padStart(PAGE_CHARS, '0');
+const mirror = n => parseBig([...digits(n)].reverse().join(''), 29);
+
+const Decoder = {
+  encode(n) { for (const r of ROUNDS) n = mirror((r.a * n + r.c) % M); return n; },
+  unencode(n) { for (const r of [...ROUNDS].reverse()) n = ((mirror(n) - r.c + M) % M) * r.inv % M; return n; },
+  cache: new Map(),
+  text(parts) {
+    const key = parts.slice(0, 9).map(p => p.padStart(ID_LEN, '0')).join('');
+    let text = this.cache.get(key);
+    if (!text) {
+      text = [...digits(this.encode(from62(key) % M))].map(ch => ALPHABET[parseInt(ch, 29)]).join('');
+      if (this.cache.size > 300) this.cache.clear();
+      this.cache.set(key, text);
+    }
+    return text;
+  },
+  locate(text, salt) {
+    let n = this.unencode(parseBig([...text].map(ch => ALPHABET.indexOf(ch).toString(29)).join(''), 29));
+    n += parseBig(randomDigits(prng(salt), 7, 36), 36) * M;
+    const all = to62(n, ID_LEN * 9);
+    return LEVELS.map((_, i) => all.slice(i * ID_LEN, (i + 1) * ID_LEN));
+  }
+};
+
+const Codes = {
+  keys: LEVELS.map((_, i) => {
+    const rand = prng('code-' + i);
+    const make = () => { let a = from62(Array.from({ length: ID_LEN }, () => B62[rand(62)]).join('')); while (a % 2n === 0n || a % 31n === 0n) a++; return a; };
+    const a = make(), b = make(), c = make(); return { a, b, c, ai: inverse(a, SPAN), bi: inverse(b, SPAN) };
+  }),
+  flip: n => from62([...to62(n, ID_LEN)].reverse().join('')),
+  cache: new Map(),
+  id(level, n) {
+    const key = level + ':' + n;
+    let id = this.cache.get(key);
+    if (!id) {
+      const k = this.keys[level]; id = to62((k.b * this.flip((k.a * n + k.c) % SPAN)) % SPAN, ID_LEN);
+      if (this.cache.size > 5000) this.cache.clear();
+      this.cache.set(key, id);
+    }
+    return id;
+  },
+  position(level, id) { const k = this.keys[level]; return ((this.flip(k.bi * from62(id) % SPAN) - k.c + SPAN) % SPAN) * k.ai % SPAN; }
+};
+
+const normalize = q => q.toLowerCase().replace(/\s+/g, ' ').trim();
+function search(query, variant) {
+  const q = normalize(query), rand = prng(`page|${variant}|${q}`);
+  let text, at;
+  if (variant === 0) { at = 0; text = q.padEnd(PAGE_CHARS, ' '); }
+  else {
+    at = rand(PAGE_CHARS - q.length + 1);
+    const noise = Array.from({ length: PAGE_CHARS }, () => ALPHABET[rand(29)]).join('');
+    text = noise.slice(0, at) + q + noise.slice(at + q.length);
+  }
+  return { parts: Decoder.locate(text, `addr|${variant}|${q}`), at, length: q.length };
+}
+
+const address = parts => ['Library', ...parts].join('/');
+function parse(str) {
+  const p = String(str).replace(/\s+/g, '').replace(/^\/+|\/+$/g, '').split('/');
+  if (/^library$/i.test(p[0])) p.shift();
+  if (p.length === 1 && p[0] === '') return [];
+  if (p.length > 10) throw new Error('Too many parts. The deepest is page, then an optional word number.');
+  return p.map((x, i) => {
+    if (i === 9) { if (!/^[1-9]\d{0,3}$/.test(x)) throw new Error('The word part must be a number.'); return x; }
+    if (!/^[0-9A-Za-z]+$/.test(x) || x.length > ID_LEN) throw new Error(`${LEVELS[i]} must be a Base62 code of 1–${ID_LEN} characters.`);
+    return x.padStart(ID_LEN, '0');
+  });
+}
+const urlFor = parts => parts.length ? '?location=' + address(parts) : location.href.split(/[?#]/)[0];
+const short = id => id.slice(0, 5) + '…' + id.slice(-4);
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
+function copy(text, btn) {
+  const done = ok => { const old = btn.textContent; btn.textContent = ok ? 'Copied ✓' : 'Copy failed'; setTimeout(() => btn.textContent = old, 1200); };
+  const fallback = () => {
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); done(ok);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();
+}
+function markup(text, ranges, from = 0, to = text.length) {
+  const marked = new Uint8Array(text.length);
+  ranges.forEach(([s, n]) => marked.fill(1, s, s + n));
+  const paint = (a, b) => {
+    let out = '';
+    for (let i = a; i < b;) {
+      let j = i; while (j < b && marked[j] === marked[i]) j++;
+      const part = esc(text.slice(i, j)); out += marked[i] ? `<mark>${part}</mark>` : part; i = j;
+    }
+    return out;
+  };
+  let out = '', last = from, n = 0;
+  for (const m of text.matchAll(/[a-z]+/g)) {
+    const i = n++, a = Math.max(m.index, from), b = Math.min(m.index + m[0].length, to);
+    if (a >= b) continue;
+    out += paint(last, a) + `<span class="w" data-w="${i}">${paint(a, b)}</span>`; last = b;
+  }
+  return out + paint(last, to);
+}
+const occurrences = (text, q) => { const r = []; if (q) for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) r.push([i, q.length]); return r; };
+
+const Art = {
+  colors: ['#8c3b3b', '#2f6150', '#355c8a', '#9a7a30', '#634278', '#2d6a73', '#a35a2a'],
+  rect: (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`,
+  books(code, x, y, width, height) {
+    let out = '', at = x, i = 0;
+    while (at < x + width - 4) {
+      const c = code.charCodeAt(i % code.length) + i, w = 4 + c % 5, h = height - c % 9;
+      out += this.rect(at, y + height - h, Math.min(w, x + width - at), h, this.colors[c % 7]) + this.rect(at + 1, y + height - h + 4, Math.max(1, w - 2), 2, '#f3dca0');
+      at += w + 1; i++;
+    }
+    return out;
+  },
+  case(code, x, y, w, h, levels) {
+    let out = this.rect(x, y, w, h, '#5b3a24', 'rx="3"') + this.rect(x + 4, y + 4, w - 8, h - 8, '#2e1c12');
+    const step = (h - 8) / levels;
+    for (let i = 0; i < levels; i++) out += this.books(code.slice(i) + code, x + 6, y + 6 + i * step, w - 12, step - 6) + this.rect(x + 4, y + i * step + step, w - 8, 4, '#8a5a36');
+    return out;
+  },
+  svg: (w, h, body, fit = 'xMidYMid meet') => `<img alt="" draggable="false" width="${w}" height="${h}" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${fit}">${body}</svg>`)}">`,
+  storey(code) {
+    const r = this.rect, wall = ['#e8d5b0', '#d9dcc3', '#e6cbbd', '#cfdad9'][code.charCodeAt(0) % 4];
+    let body = r(0, 0, 360, 170, wall) + r(0, 0, 360, 12, '#5b3a24') + r(0, 136, 360, 34, '#a9713f');
+    for (let x = 0; x < 360; x += 30) body += r(x, 136, 2, 34, '#8a5a36');
+    for (const x of [8, 272]) body += this.case(code.slice(x % 7), x, 30, 80, 108, 4);
+    for (const x of [103, 217]) body += `<path d="M${x} 112V58a20 22 0 0 1 40 0v54z" fill="#a8d0e6" stroke="#5b3a24" stroke-width="4"/>` + r(x + 19, 38, 3, 74, '#5b3a24') + r(x, 76, 40, 3, '#5b3a24');
+    body += '<path d="M180 12v26" stroke="#333" stroke-width="2"/><path d="M165 52q15-26 30 0z" fill="#2f6150"/><ellipse cx="180" cy="55" rx="9" ry="4" fill="#ffe28a"/>';
+    body += r(138, 120, 84, 8, '#6d4327', 'rx="2"') + r(146, 128, 6, 26, '#6d4327') + r(208, 128, 6, 26, '#6d4327');
+    body += r(160, 114, 18, 6, '#8c3b3b') + r(163, 108, 16, 6, '#355c8a') + r(0, 162, 360, 8, '#5b3a24');
+    return this.svg(360, 170, body);
+  },
+  section(code) {
+    const r = this.rect, rug = this.colors[code.charCodeAt(1) % 7];
+    let body = r(0, 0, 250, 270, '#c69a66');
+    for (let y = 0; y < 270; y += 18) body += r(0, y, 250, 1, '#a9804f');
+    body += r(0, 0, 250, 9, '#4a3426') + r(0, 0, 9, 95, '#4a3426') + r(0, 175, 9, 95, '#4a3426');
+    for (let k = 0; k < 3; k++) {
+      const y = 24 + k * 38;
+      for (const x of [26, 142]) body += r(x, y, 90, 24, '#5b3a24', 'rx="2"') + this.books(code.slice(k + x % 5) + code, x + 3, y + 3, 84, 18);
+    }
+    body += r(38, 150, 174, 88, rug, 'rx="8" opacity=".8"') + r(46, 158, 158, 72, 'none', 'stroke="#f3dca0" stroke-width="2"');
+    body += r(70, 176, 110, 36, '#6d4327', 'rx="6"');
+    for (const x of [86, 125, 164]) body += `<circle cx="${x}" cy="165" r="9" fill="#40291b"/><circle cx="${x}" cy="223" r="9" fill="#40291b"/>`;
+    body += r(84, 186, 22, 15, '#fbf5e6') + r(142, 188, 20, 13, '#fbf5e6') + '<circle cx="125" cy="194" r="7" fill="#ffe28a"/>';
+    body += '<circle cx="226" cy="246" r="13" fill="#3f7a46"/><circle cx="226" cy="246" r="5" fill="#8a5a36"/>';
+    return this.svg(250, 270, body);
+  },
+  cars: new Map(),
+  car(color, dir) {
+    const key = color + dir;
+    if (!this.cars.has(key)) {
+      const r = this.rect, turn = { east: '', west: 'rotate(180 13 7)', south: 'translate(14 0) rotate(90)', north: 'translate(0 26) rotate(-90)' }[dir];
+      const body = r(5, 0, 5, 14, '#15171a', 'rx="1.5"') + r(17, 0, 5, 14, '#15171a', 'rx="1.5"')
+        + r(1, 1, 24, 12, color, 'rx="5" stroke="#0007"')
+        + '<path d="M15 2.5L19 3.5Q20.5 7 19 10.500L15 11.500Z" fill="#26384d"/><path d="M8 3L5.500 3.800Q4.800 7 5.500 10.200L8 11Z" fill="#26384d"/>'
+        + r(8, 3, 7, 8, '#fff3', 'rx="1.5"') + r(23, 2.500, 2, 3, '#fff6b0') + r(23, 8.500, 2, 3, '#fff6b0') + r(1, 2.500, 1.500, 3, '#ff3b30') + r(1, 8.500, 1.500, 3, '#ff3b30');
+      const [w, h] = dir === 'east' || dir === 'west' ? [26, 14] : [14, 26];
+      this.cars.set(key, 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g transform="${turn}">${body}</g></svg>`));
+    }
+    return this.cars.get(key);
+  },
+  block(code) {
+    const r = this.rect, c = k => code.charCodeAt(k);
+    const roof = ['#b0553f', '#546e7a', '#a1887f', '#6d4c7d', '#c08a3e', '#8d6e63'][c(1) % 6];
+    const tree = (x, y) => `<circle cx="${x + 2}" cy="${y + 3}" r="6" fill="#0003"/><circle cx="${x}" cy="${y}" r="6" fill="#2e7d32"/><circle cx="${x - 2}" cy="${y - 2}" r="2.5" fill="#66bb6a"/>`;
+    let body = r(0, 0, 128, 128, '#4b4e54') + r(0, 0, 94, 94, '#cfc8bb') + r(5, 5, 84, 84, '#7cb342');
+    for (let x = 22; x < 70; x += 18) body += r(x, 110, 10, 2, '#f4d35e') + r(110, x, 2, 10, '#f4d35e');
+    for (let k = 97; k < 126; k += 6) for (const at of [80, 3]) body += r(at, k, 11, 3, '#d9dbdf') + r(k, at, 3, 11, '#d9dbdf');
+    body += r(22, 22, 62, 62, '#0004', 'rx="3"') + r(16, 16, 62, 62, roof, 'rx="3"') + r(20, 20, 54, 54, 'none', 'stroke="#fff6" stroke-width="3"');
+    if (c(2) % 3 === 0) body += `<path d="M20 20L47 47L74 20z" fill="#fff2"/><path d="M20 74L47 47L74 74z" fill="#0003"/>`;
+    else if (c(2) % 3 === 1) for (let x = 26; x < 68; x += 14) body += r(x, 25, 9, 12, '#a8d0e6', 'stroke="#33415c"') + r(x, 57, 9, 12, '#a8d0e6', 'stroke="#33415c"');
+    else body += r(25, 25, 16, 13, '#d5d8dc', 'stroke="#555"') + r(52, 57, 16, 13, '#d5d8dc', 'stroke="#555"') + '<circle cx="62" cy="31" r="7" fill="#90a4ae" stroke="#455a64" stroke-width="2"/>';
+    for (const [x, y, k] of [[10, 10, 3], [84, 10, 4], [10, 84, 5]]) if (c(k) % 3) body += tree(x, y);
+    return this.svg(128, 128, body);
+  },
+  bookcase(code) {
+    return this.svg(150, 330, this.case(code, 6, 0, 138, 316, 7) + this.rect(2, 312, 146, 14, '#40291b'), 'xMidYMax meet');
+  }
+};
+
+function Traffic(stage) {
+  const T = 128, LANE = [119.5, 102.5, 102.5, 119.5], LEN = 26, LINE = [78, 78, 144, 144];
+  const colors = ['#d64541', '#2f7ed8', '#f2b81f', '#eef0f2', '#7b52ab', '#1f9d8a', '#2b2f36'];
+  const art = colors.map(c => `url("${Art.car(c, 'east')}")`);
+  const layer = el('<div class="traffic" aria-hidden="true"></div>'); stage.append(layer);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, lamps = new Map();
+  const cars = [], boxes = new Map();
+  let ox = 0, oy = 0, clock = 0, last = 0;
+  const horizontal = d => d % 2 === 0, sign = d => d < 2 ? 1 : -1, rand = n => Math.floor(Math.random() * n);
+  const lane = (d, road) => road * T + LANE[d];
+  const point = (d, road, s) => horizontal(d) ? [s, lane(d, road)] : [lane(d, road), s];
+  const ahead = c => {
+    const k = sign(c.d) > 0 ? Math.ceil((c.s - 94) / T) : Math.floor((c.s - 128) / T);
+    return { k, entry: k * T + (sign(c.d) > 0 ? 94 : 128), exit: k * T + (sign(c.d) > 0 ? 128 : 94), line: k * T + LINE[c.d] };
+  };
+  const plan = c => { const r = Math.random(); c.turn = r < 0.56 ? 0 : r < 0.78 ? 1 : 3; };
+  const light = (col, row, across) => {
+    const t = (clock + ((col + row) & 1) * 4.5 + (across ? 0 : 4.5)) % 9;
+    return t < 3.3 ? 'green' : t < 4.1 ? 'yellow' : 'red';
+  };
+  const compatible = (a, b) => a.d === b.d || ((a.d + 2) % 4 === b.d && a.turn !== 3 && b.turn !== 3);
+
+  function enter(c, next) {
+    const col = horizontal(c.d) ? next.k : c.road, row = horizontal(c.d) ? c.road : next.k;
+    if (light(col, row, horizontal(c.d)) !== 'green') return false;
+    const key = col + ',' + row, inside = boxes.get(key) || [];
+    const d = (c.d + c.turn) % 4, road = horizontal(d) ? row : col, edge = (horizontal(d) ? col : row) * T + (sign(d) > 0 ? 128 : 94);
+    if (inside.some(o => !compatible(c, o) || (o.d + o.turn) % 4 === d)) return false;
+    if (cars.some(o => o !== c && !o.path && o.d === d && o.road === road && (o.s - edge) * sign(d) > -20 && (o.s - edge) * sign(d) < 36)) return false;
+    inside.push(c); boxes.set(key, inside); c.box = key; c.out = { d, road, edge, col, row };
+    return true;
+  }
+  function leave(c) {
+    if (!c.box) return;
+    const inside = boxes.get(c.box).filter(o => o !== c);
+    if (inside.length) boxes.set(c.box, inside); else boxes.delete(c.box);
+    c.box = null;
+  }
+  function startTurn(c, entry) {
+    const a = point(c.d, c.road, entry), z = point(c.out.d, c.out.road, c.out.edge);
+    const m = c.turn === 0 ? [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2] : horizontal(c.d) ? [z[0], a[1]] : [a[0], z[1]];
+    let length = 0, prev = a;
+    for (let i = 1; i <= 12; i++) { const p = curve(a, m, z, i / 12); length += Math.hypot(p[0] - prev[0], p[1] - prev[1]); prev = p; }
+    c.path = { a, m, z, length, u: 0 };
+  }
+  const curve = (a, m, z, t) => [0, 1].map(i => (1 - t) * (1 - t) * a[i] + 2 * (1 - t) * t * m[i] + t * t * z[i]);
+  const where = c => {
+    if (!c.path) return { p: point(c.d, c.road, c.s), angle: c.d * Math.PI / 2 };
+    const { a, m, z, u, length } = c.path, t = Math.min(1, u / length), p = curve(a, m, z, t);
+    return { p, angle: Math.atan2((1 - t) * (m[1] - a[1]) + t * (z[1] - m[1]), (1 - t) * (m[0] - a[0]) + t * (z[0] - m[0])) };
+  };
+
+  function step(dt) {
+    clock += dt;
+    for (const c of cars) {
+      let room = Infinity, next = null;
+      if (!c.path) {
+        next = ahead(c);
+        for (const o of cars) {
+          if (o === c || o.path || o.d !== c.d || o.road !== c.road) continue;
+          const gap = (o.s - c.s) * sign(c.d);
+          if (gap > 0) room = Math.min(room, gap - LEN - 7);
+        }
+        for (const o of boxes.get(c.box || '') || []) if (o !== c && o.d === c.d && o.path && o.path.u < 20) room = Math.min(room, (next.entry - c.s) * sign(c.d) - 10);
+        const toLine = (next.line - c.s) * sign(c.d) - LEN / 2;
+        if (!c.box && toLine > -3 && !(toLine < 26 && enter(c, next))) room = Math.min(room, toLine);
+      }
+      const top = c.path && c.turn ? Math.min(c.top, 28) : c.top;
+      const want = Math.min(top, Math.sqrt(180 * Math.max(0, room)));
+      c.braking = want < c.v - 1 || c.v < 1;
+      c.v += Math.max(-220 * dt, Math.min(45 * dt, want - c.v));
+      const move = Math.min(c.v * dt, Math.max(0, room));
+      c.stuck = move < 0.01 ? c.stuck + dt : 0;
+      if (c.path) {
+        c.path.u += move;
+        if (c.path.u >= c.path.length) {
+          const extra = c.path.u - c.path.length; c.d = c.out.d; c.road = c.out.road; c.s = c.out.edge + extra * sign(c.d); c.path = null; c.done = c.out.edge; plan(c);
+        }
+      } else {
+        c.s += move * sign(c.d);
+        if (c.done !== null) { if ((c.s - c.done) * sign(c.d) > LEN / 2 + 2) { leave(c); c.done = null; } }
+        else if (c.box && (c.s - next.entry) * sign(c.d) >= 0) startTurn(c, next.entry);
+      }
+    }
+  }
+  function populate(first) {
+    const w = stage.clientWidth, h = stage.clientHeight, out = (p, m) => p[0] + ox < -m || p[0] + ox > w + m || p[1] + oy < -m || p[1] + oy > h + m;
+    for (let i = cars.length - 1; i >= 0; i--) {
+      const p = where(cars[i]).p;
+      if (out(p, 300) || (cars[i].stuck > 20 && out(p, 20))) { leave(cars[i]); cars.splice(i, 1); }
+    }
+    const target = Math.round((w + 320) * (h + 320) / (T * T) * 0.45);
+    for (let tries = 0; cars.length < target && tries < (first ? 600 : 12); tries++) {
+      const d = rand(4), x = Math.random() * (w + 320) - 160 - ox, y = Math.random() * (h + 320) - 160 - oy;
+      const road = Math.floor((horizontal(d) ? y : x) / T), block = Math.floor((horizontal(d) ? x : y) / T), s = block * T + 30 + Math.random() * 32;
+      const p = point(d, road, s);
+      if (!first && !out(p, 30)) continue;
+      if (cars.some(c => { const q = where(c).p; return Math.hypot(q[0] - p[0], q[1] - p[1]) < 40; })) continue;
+      const c = { d, road, s, v: 20, top: 32 + Math.random() * 18, color: rand(colors.length), box: null, done: null, path: null, stuck: 0 };
+      plan(c); cars.push(c);
+    }
+  }
+  function paint() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    layer.style.transform = `translate3d(${ox}px,${oy}px,0)`;
+    const seen = new Set();
+    for (let col = Math.floor(-ox / T) - 1; col * T + ox < w; col++) for (let row = Math.floor(-oy / T) - 1; row * T + oy < h; row++) {
+      const key = col + ',' + row; seen.add(key);
+      let set = lamps.get(key);
+      if (!set) {
+        set = [[92, 131, true], [130, 91, true], [91, 92, false], [131, 130, false]].map(([x, y, across]) => {
+          const b = document.createElement('b'); b.style.transform = `translate(${col * T + x - 4}px,${row * T + y - 4}px)`; layer.append(b); return { b, across };
+        });
+        lamps.set(key, set);
+      }
+      for (const lamp of set) { const now = light(col, row, lamp.across); if (lamp.b.className !== now) lamp.b.className = now; }
+    }
+    for (const [key, set] of lamps) if (!seen.has(key)) { set.forEach(l => l.b.remove()); lamps.delete(key); }
+    const kept = new Set();
+    for (const c of cars) {
+      const fresh = !c.node;
+      if (fresh) { c.node = document.createElement('i'); c.node.style.backgroundImage = art[c.color]; }
+      kept.add(c.node);
+      const at = where(c), p = at.p;
+      c.angle = fresh ? at.angle : c.angle + Math.atan2(Math.sin(at.angle - c.angle), Math.cos(at.angle - c.angle));
+      const angle = c.angle;
+      c.node.style.transform = `translate3d(${p[0] - 13}px,${p[1] - 7}px,0) rotate(${angle}rad)`;
+      const blink = c.turn && c.done === null && (c.path || (ahead(c).line - c.s) * sign(c.d) < 70) && clock % 0.6 < 0.3;
+      const state = (c.braking ? 'brake ' : '') + (blink ? (c.turn === 1 ? 'right' : 'left') : '');
+      if (c.node.className !== state) c.node.className = state;
+      if (fresh) layer.append(c.node);
+    }
+    for (const node of layer.querySelectorAll('i')) if (!kept.has(node)) node.remove();
+  }
+  let panned = -1000, block = '';
+  const tick = () => {
+    if (!layer.isConnected) return;
+    setTimeout(tick, 100);
+    const now = performance.now(), dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+    if (!stage.clientWidth || document.hidden || now - panned < 150) return;
+    if (!still) { step(dt / 2); step(dt / 2); populate(false); }
+    paint();
+  };
+  let begun = false;
+  setTimeout(tick, 100);
+  return {
+    cars, where, step, populate,
+    move(x, y) {
+      ox = x; oy = y;
+      if (!begun) { begun = true; populate(true); } else panned = performance.now();
+      const now = Math.floor(x / T) + ',' + Math.floor(y / T);
+      if (now !== block) { block = now; paint(); } else layer.style.transform = `translate3d(${x}px,${y}px,0)`;
+    }
+  };
+}
+
+const Nav = {
+  parts: [], trail: [], query: '', hit: null,
+  tab(name) {
+    for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== name;
+    for (const b of document.querySelectorAll('nav button')) b.classList.toggle('on', b.dataset.tab === name);
+  },
+  set(parts) {
+    if (!parts.every((x, i) => this.trail[i] === x)) this.trail = parts.slice();
+    this.parts = parts;
+  },
+  go(parts, hit = null) {
+    const stay = !$('#browse').hidden && this.parts.length >= 9 && parts.length >= 9, y = window.scrollY, view = $('#browse');
+    view.style.minHeight = stay ? view.offsetHeight + 'px' : '';
+    this.set(parts); this.hit = hit; this.tab('browse');
+    try { history.pushState(null, '', urlFor(parts)); } catch (e) {}
+    this.render(); window.scrollTo(0, stay ? y : 0);
+  },
+  fromHash() {
+    const given = new URLSearchParams(location.search).get('location') || '';
+    let p = [], error = '';
+    try { p = parse(given); } catch (e) { error = e.message; }
+    this.set(p); this.hit = null; this.tab('browse'); this.render();
+    if (error) { this.tab('direct'); $('#addr').value = given; $('#addrErr').textContent = error; }
+  },
+  button(parent, label, fn, cls = '') { const b = el(`<button class="${cls}">${label}</button>`); b.onclick = () => fn(b); parent.append(b); return b; },
+  render() {
+    const p = this.parts, d = p.length, view = $('#browse'); view.innerHTML = '';
+    const crumbs = el('<div class="crumbs"></div>');
+    this.button(crumbs, 'Library ›', () => this.go([]));
+    p.forEach((id, i) => this.button(crumbs, `${LEVELS[i] || 'Word'} <span class="cd">${esc(i < 9 ? short(id) : id)}</span>${i < d - 1 ? ' ›' : ''}`, () => this.go(p.slice(0, i === 4 ? 4 : i + 1))));
+    const tools = el('<div class="row"></div>');
+    if (d) this.button(tools, '← Back', () => this.go(p.slice(0, d === 5 || d === 6 ? 4 : d - 1)));
+    this.button(tools, 'Copy location', b => copy(address(p), b));
+    view.append(crumbs, tools);
+    if (d >= 9) this.openBook(view);
+    else {
+      const shelf = d === 4 || d === 5, flat = d === 0 || d === 2 || d === 3 || shelf, next = LEVELS[shelf ? 5 : d];
+      view.append(el(`<h2>${['Buildings, seen from above', 'Inside the building', 'Floor plan', 'Walk along the section', 'The shelf', 'The shelf', 'Chapters', 'Episodes', 'Pages'][d]}</h2>`));
+      const stage = el(`<div class="view${flat ? ' map' : ''}${shelf ? ' bookcase' : ''}"></div>`); view.append(stage);
+      const jump = el(`<div class="row"><input class="id" maxlength="${ID_LEN}" autocapitalize="off" spellcheck="false" placeholder="Go to any ${next.toLowerCase()} code"></div>`);
+      if (shelf) jump.prepend(el(`<input class="id rowcode" maxlength="${ID_LEN}" autocapitalize="off" spellcheck="false" placeholder="Row code">`));
+      this.button(jump, 'Go', () => {
+        const v = jump.querySelector('input:not(.rowcode)').value.trim(), r = shelf ? jump.querySelector('.rowcode').value.trim() : '';
+        if (r && (!/^[0-9A-Za-z]+$/.test(r) || r.length > ID_LEN)) return;
+        if (!/^[0-9A-Za-z]+$/.test(v) || v.length > ID_LEN) return;
+        const row = shelf ? [r ? r.padStart(ID_LEN, '0') : p[4] || this.trail[4] || Codes.id(4, 0n)] : [];
+        this.go([...p.slice(0, shelf ? 4 : d), ...row, v.padStart(ID_LEN, '0')]);
+      });
+      view.append(el(`<div class="mute">${flat ? `Drag ${d === 3 ? 'left or right' : 'in any direction'}. Tap a ${next.toLowerCase()} to open it.` : 'Scroll up or down for more.'}</div>`), jump);
+      if (d === 0) this.city(stage);
+      else if (d === 2) this.floorPlan(stage);
+      else if (d === 3) this.aisle(stage);
+      else if (shelf) this.shelf(stage);
+      else this.scroller(stage, this.trail[d] ? Codes.position(d, this.trail[d]) : 0n);
+    }
+    view.append(el(`<div class="card"><div class="mute">Current location</div><div class="addr box">${esc(address(p))}</div></div>`));
+  },
+  pannable(stage, width, height, cell, onDraw, sideways) {
+    const plane = el('<div class="plane"></div>'); stage.prepend(plane);
+    const cols = Math.ceil(stage.clientWidth / width) + 3, rows = sideways ? 1 : Math.ceil(stage.clientHeight / height) + 3;
+    let px = stage.clientWidth / 2 - width / 2, py = sideways ? 0 : stage.clientHeight / 2 - height / 2, drawn = '', frame = 0;
+    const tiles = new Map();
+    const draw = () => {
+      frame = 0;
+      if (sideways) py = 0;
+      const fx = Math.floor(-px / width) - 1, fy = sideways ? 0 : Math.floor(-py / height) - 1;
+      if (drawn !== fx + ',' + fy) {
+        drawn = fx + ',' + fy;
+        const keep = new Set();
+        for (let j = fy; j < fy + rows; j++) for (let i = fx; i < fx + cols; i++) {
+          const key = i + ',' + j; keep.add(key);
+          if (tiles.has(key)) continue;
+          const b = cell(i, j);
+          b.style.left = i * width + 'px'; b.style.top = j * height + 'px';
+          tiles.set(key, b); plane.append(b);
+        }
+        for (const [key, b] of tiles) if (!keep.has(key)) { b.remove(); tiles.delete(key); }
+      }
+      plane.style.transform = `translate3d(${px}px,${py}px,0)`;
+      if (onDraw) onDraw(fy, rows, py, px);
+    };
+    const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    let start = null, moved = false, glide = 0, trail = [];
+    const halt = () => { cancelAnimationFrame(glide); glide = 0; };
+    const fling = (vx, vy) => {
+      let last = performance.now();
+      const step = now => {
+        if (!stage.isConnected) return;
+        const dt = Math.max(0, Math.min(40, now - last)), slow = Math.exp(-dt / 325); last = Math.max(last, now);
+        px += vx * dt; py += vy * dt; vx *= slow; vy *= slow; draw();
+        glide = Math.hypot(vx, vy) > 0.02 ? requestAnimationFrame(step) : 0;
+      };
+      glide = requestAnimationFrame(step);
+    };
+    stage.onpointerdown = e => {
+      if (!e.isPrimary || e.button) return;
+      moved = !!glide; halt();
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, px, py, drag: false };
+      trail = [[e.timeStamp, e.clientX, e.clientY]];
+    };
+    stage.onpointermove = e => {
+      if (!start || e.pointerId !== start.id) return;
+      if (!start.drag) {
+        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return;
+        start.drag = moved = true; stage.setPointerCapture(e.pointerId);
+        start.x = e.clientX; start.y = e.clientY;
+      }
+      px = start.px + e.clientX - start.x; py = start.py + e.clientY - start.y;
+      trail.push([e.timeStamp, e.clientX, e.clientY]);
+      while (trail.length > 2 && e.timeStamp - trail[0][0] > 100) trail.shift();
+      later();
+    };
+    stage.onpointerup = e => {
+      if (!start || e.pointerId !== start.id) return;
+      const drag = start.drag; start = null;
+      const [t, x, y] = trail[0], end = trail[trail.length - 1], dt = end[0] - t;
+      if (!drag || dt <= 0 || e.timeStamp - end[0] > 80) return;
+      const vx = (end[1] - x) / dt, vy = sideways ? 0 : (end[2] - y) / dt, speed = Math.hypot(vx, vy);
+      if (speed > 0.1) { const cap = Math.min(1, 3 / speed); fling(vx * cap, vy * cap); }
+    };
+    stage.onpointercancel = () => start = null;
+    stage.onclick = e => { const b = e.target.closest('.cell'); if (b && !(moved && e.detail)) this.go(b.path); };
+    stage.onwheel = e => { e.preventDefault(); halt(); px -= e.deltaX; py -= e.deltaY; later(); };
+    draw();
+  },
+  floorPlan(stage) {
+    const W = 62n ** 37n, H = SPAN / W, wrap = (v, m) => ((v % m) + m) % m;
+    const anchor = this.trail[2] ? Codes.position(2, this.trail[2]) : 0n, ax = anchor % W, ay = anchor / W;
+    this.pannable(stage, 250, 270, (i, j) => {
+      const n = wrap(ay + BigInt(j), H) * W + wrap(ax + BigInt(i), W), id = Codes.id(2, n);
+      const b = el(`<button class="cell area${n === anchor && this.trail[2] ? ' sel' : ''}" aria-label="Section ${id}">${Art.section(id)}<span class="sign cd">Section ${short(id)}</span></button>`);
+      b.path = [...this.parts, id];
+      return b;
+    });
+  },
+  aisle(stage) {
+    const anchor = this.trail[3] ? Codes.position(3, this.trail[3]) : 0n, height = stage.clientHeight;
+    this.pannable(stage, 170, height, i => {
+      const n = ((anchor + BigInt(i)) % SPAN + SPAN) % SPAN, id = Codes.id(3, n);
+      const b = el(`<button class="cell stand${n === anchor && this.trail[3] ? ' sel' : ''}" style="height:${height}px" aria-label="Shelf ${id}"><span class="lamp"></span><span class="sign cd">Shelf ${short(id)}</span>${Art.bookcase(id)}</button>`);
+      b.path = [...this.parts, id];
+      return b;
+    }, null, true);
+    stage.style.touchAction = 'pan-y';
+  },
+  city(stage) {
+    const W = 62n ** 37n, H = SPAN / W, wrap = (v, m) => ((v % m) + m) % m;
+    const anchor = this.trail[0] ? Codes.position(0, this.trail[0]) : 0n, ax = anchor % W, ay = anchor / W;
+    this.traffic = Traffic(stage);
+    this.pannable(stage, 128, 128, (i, j) => {
+      const n = wrap(ay + BigInt(j), H) * W + wrap(ax + BigInt(i), W), id = Codes.id(0, n);
+      const lot = el(`<button class="cell lot${n === anchor && this.trail[0] ? ' sel' : ''}" aria-label="Building ${id}">${Art.block(id)}<span class="tag cd">${short(id)}</span></button>`);
+      lot.path = [id];
+      return lot;
+    }, (first, rows, py, px) => this.traffic.move(px, py));
+  },
+  shelf(stage) {
+    const HEIGHT = 156, wrap = v => ((v % SPAN) + SPAN) % SPAN, base = this.parts.slice(0, 4);
+    const at = level => this.trail[level] ? Codes.position(level, this.trail[level]) : 0n;
+    const STRIDE = 62n ** 37n, row0 = at(4), book0 = this.trail[5] ? wrap(at(5) - row0 * STRIDE) : 0n, hues = ['#7b3f3f', '#2e5e4e', '#35507a', '#8a6d2f', '#5b3f70', '#2f6670'];
+    const rowIds = new Map(), rowId = j => { if (!rowIds.has(j)) rowIds.set(j, Codes.id(4, wrap(row0 + BigInt(j)))); return rowIds.get(j); };
+    const labels = el('<div class="rowlabels"></div>'); stage.append(labels);
+    this.pannable(stage, 40, HEIGHT, (i, j) => {
+      const id = Codes.id(5, wrap((row0 + BigInt(j)) * STRIDE + book0 + BigInt(i))), row = rowId(j);
+      const chosen = i === 0 && j === 0 && this.trail[5];
+      const b = el(`<button class="cell book${chosen ? ' sel' : ''}" aria-label="Row ${row} Book ${id}"><span class="cd" style="background:${hues[id.charCodeAt(2) % 6]};height:${112 + id.charCodeAt(3) % 20}px">${short(id)}</span></button>`);
+      b.path = [...base, row, id];
+      return b;
+    }, (first, rows, py) => {
+      if (labels.dataset.first !== String(first)) {
+        labels.dataset.first = first; labels.innerHTML = '';
+        for (let j = first; j < first + rows; j++) labels.append(el(`<span class="tag cd">Row ${short(rowId(j))}</span>`));
+      }
+      [...labels.children].forEach((tag, k) => tag.style.top = py + (first + k) * HEIGHT + 4 + 'px');
+    });
+  },
+  scroller(stage, anchor) {
+    const d = this.parts.length, cols = [0, 1, 0, 0, 0, 0, 1, 1, 2][d], chunk = [0, 4, 0, 0, 0, 0, 8, 8, 6][d];
+    const list = el(`<div class="grid${cols}"></div>`); stage.append(list);
+    const dir = d === 1 ? -1n : 1n;
+    let lo = 0, hi = 0;
+    const make = off => this.item(d, ((anchor + dir * BigInt(off)) % SPAN + SPAN) % SPAN, anchor);
+    const below = () => { for (let i = 0; i < chunk; i++) list.append(make(hi++)); };
+    const above = () => {
+      const h = stage.scrollHeight, items = [];
+      lo -= chunk; for (let i = 0; i < chunk; i++) items.push(make(lo + i));
+      list.prepend(...items); stage.scrollTop += stage.scrollHeight - h;
+    };
+    below(); below(); const first = list.firstChild; above();
+    stage.scrollTop = first.offsetTop - 8;
+    stage.onscroll = () => {
+      if (stage.scrollTop < 200) above();
+      else if (stage.scrollHeight - stage.scrollTop - stage.clientHeight < 200) below();
+    };
+  },
+  item(d, n, anchor) {
+    const id = Codes.id(d, n), path = [...this.parts, id];
+    const cls = ['', 'floor', '', '', '', '', 'entry', 'entry', 'sheet'][d];
+    const tag = `<span class="tag cd">${LEVELS[d]} ${short(id)}</span>`;
+    let inner = tag;
+    if (d === 1) inner = Art.storey(id) + `<span class="sign cd">Floor ${short(id)}</span>`;
+    if (d === 8) inner = `${tag}<small></small>`;
+    const b = el(`<button class="${cls}${n === anchor && this.trail[d] ? ' sel' : ''}" aria-label="${LEVELS[d]} ${id}">${inner}</button>`);
+    b.onclick = () => this.go(path);
+    if (d === 8) this.preview(b, path);
+    return b;
+  },
+  queue: [], busy: false,
+  preview(button, path) {
+    this.queue.push([button, path]);
+    if (this.busy) return;
+    this.busy = true;
+    const step = () => {
+      let job = this.queue.shift();
+      while (job && !job[0].isConnected) job = this.queue.shift();
+      if (!job) { this.busy = false; return; }
+      const text = Decoder.text(job[1]), at = this.query ? text.indexOf(this.query) : -1;
+      const from = at < 0 ? 0 : Math.max(0, at - 40), to = Math.min(text.length, from + 170 + (at < 0 ? 0 : this.query.length));
+      job[0].querySelector('small').innerHTML = markup(text, occurrences(text, this.query), from, to);
+      setTimeout(step);
+    };
+    setTimeout(step);
+  },
+  openBook(view) {
+    const p = this.parts, base = p.slice(0, 8), current = p[8], n = Codes.position(8, current);
+    const at_ = k => Codes.id(8, ((k % SPAN) + SPAN) % SPAN), left = n - (n % 2n);
+    const spread = el('<div class="spread"></div>');
+    view.append(el('<h2>Open book</h2>'));
+    for (const id of [at_(left), at_(left + 1n)]) {
+      const at = [...base, id], text = Decoder.text(at), here = id === current;
+      let ranges = occurrences(text, this.query);
+      if (here && this.hit) ranges = [this.hit];
+      if (here && p.length === 10) {
+        const m = [...text.matchAll(/[a-z]+/g)][+p[9] - 1];
+        ranges = m ? [[m.index, m[0].length]] : [];
+      }
+      const leaf = el(`<article class="leaf${here ? ' here' : ''}"><div class="letters">${markup(text, ranges)}</div><button class="num cd">Page ${short(id)}${here ? ' •' : ''}</button></article>`);
+      leaf.onclick = e => {
+        const w = e.target.closest('[data-w]');
+        if (w) this.go([...at, String(+w.dataset.w + 1)]);
+        else if (e.target.closest('.num')) this.go(at);
+      };
+      spread.append(leaf);
+    }
+    const turn = el('<div class="row" style="justify-content:space-between"></div>');
+    this.button(turn, '‹ Turn back', () => this.go([...base, at_(left - 2n)]), 'primary');
+    this.button(turn, 'Turn page ›', () => this.go([...base, at_(left + 2n)]), 'primary');
+    view.append(spread, turn);
+  }
+};
+
+function showResults() {
+  const q = normalize($('#q').value), out = $('#results'); out.innerHTML = '';
+  if (!q || /[^a-z ,.]/.test(q) || q.length > PAGE_CHARS) { out.textContent = 'Use 1–800 characters: a–z, space, comma and period only.'; return; }
+  Nav.query = q;
+  let count = 0;
+  for (let v = 0; v < 4; v++) {
+    const r = search(q, v), text = Decoder.text(r.parts);
+    if (text.substr(r.at, r.length) !== q) continue;
+    const card = el(`<div class="card"><h3>Result: ${++count}</h3>
+      <div class="letters">${markup(text, [[r.at, r.length]], Math.max(0, r.at - 60), Math.min(text.length, r.at + r.length + 60))}</div>
+      <div class="addr box">${address(r.parts)}</div><div class="row"></div></div>`);
+    const row = card.lastElementChild;
+    Nav.button(row, 'Open page', () => Nav.go(r.parts, [r.at, r.length]), 'primary');
+    Nav.button(row, 'Copy location', b => copy(address(r.parts), b));
+    out.append(card);
+  }
+}
+
+function runTests() {
+  const a = Array.from({ length: 9 }, (_, i) => Codes.id(i, 5n)), q = 'the moon was above the distant hills';
+  const results = [];
+  results.push(['Same location gives the same page', Decoder.text(a) === Decoder.text(parse(address(a)))]);
+  results.push(['Neighbouring pages differ', Decoder.text(a) !== Decoder.text([...a.slice(0, 8), Codes.id(8, 6n)])]);
+  results.push(['Every code can be located again', a.every((id, i) => Codes.position(i, id) === 5n)]);
+  results.push(['Search locations decode to the searched text', [0, 1, 2, 3].every(v => { const r = search(q, v); return Decoder.text(parse(address(r.parts))).substr(r.at, r.length) === q; })]);
+  results.push(['Same search gives the same location', address(search(q, 1).parts) === address(search(q, 1).parts)]);
+  $('#testOut').innerHTML = results.map(([name, ok]) => `<p><span class="${ok ? 'pass' : 'err'}">${ok ? 'PASS' : 'FAIL'}</span> ${name}</p>`).join('');
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => Nav.tab(b.dataset.tab));
+$('#go').onclick = showResults;
+$('#run').onclick = runTests;
+$('#open').onclick = () => {
+  $('#addrErr').textContent = '';
+  try { const p = parse($('#addr').value); if (!p.length) throw new Error('Paste a location first.'); Nav.go(p); }
+  catch (e) { $('#addrErr').textContent = e.message; }
+};
+window.addEventListener('popstate', () => Nav.fromHash());
+Nav.fromHash();
+</script>
+</body>
+</html>
